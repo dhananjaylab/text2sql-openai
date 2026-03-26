@@ -13,9 +13,6 @@ ENV BANK_DSN=""
 ENV MUSIC_USER=""
 ENV MUSIC_PASSWORD=""
 ENV MUSIC_DSN=""
-ENV WATERFALL_USER=""
-ENV WATERFALL_PASSWORD=""
-ENV WATERFALL_DSN=""
 
 # Copy requirements and install dependencies
 COPY requirements.txt .

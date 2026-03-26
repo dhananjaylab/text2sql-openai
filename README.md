@@ -5,7 +5,7 @@ A powerful application that translates natural language questions into executabl
 ## Features
 
 - 🤖 **Natural Language Processing**: Convert plain English questions into SQL queries
-- 💾 **Multiple Database Support**: Works with Oracle databases (HR, BANK, MUSIC, WATERFALL)
+- 💾 **Multiple Database Support**: Works with Oracle databases (HR, BANK, MUSIC)
 - 🚀 **FastAPI Backend**: High-performance REST API
 - 🎨 **Streamlit Frontend**: User-friendly web interface
 - 🔍 **Context Retrieval**: FAISS-based semantic search for schema information
@@ -48,7 +48,7 @@ nano .env
 Required environment variables:
 - `OPENAI_API_KEY`: Your OpenAI API key
 - `OPENAI_CHAT_MODEL`: Model to use (default: gpt-4o-mini)
-- Database credentials for HR, BANK, MUSIC, WATERFALL databases
+- Database credentials for HR, BANK, MUSIC databases
 
 ### 3. Install Dependencies
 
@@ -140,7 +140,7 @@ Edit `scripts/2_app/config.yml` to customize Streamlit settings:
 
 ```yaml
 streamlit:
-  logo: "./images/Maveric Logo.png"
+  logo: "./images/Logo.png"
   about: "This is Demo Bot. I will help you to write a SQL query."
 ```
 

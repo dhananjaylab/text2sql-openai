@@ -25,7 +25,7 @@ environment_variables:
         required: true
         
     HR_DSN:
-        default: "192.168.59.11/XEPDB1"
+        default: ""
         description: "HR database DSN. Provided by CDP."
         required: true
         
@@ -40,7 +40,7 @@ environment_variables:
         required: true
         
     BANK_DSN:
-        default: "192.168.59.11/XEPDB1"
+        default: ""
         description: "Banking database DSN."
         required: true
 
@@ -55,23 +55,8 @@ environment_variables:
         required: true
     
     MUSIC_DSN:
-        default: "192.168.59.11/XEPDB1"
+        default: ""
         description: "Music database DSN."
-        required: true
-
-    WATERFALL_USER:
-        default: "TEXT2SQLWATERFALL"
-        description: "Waterfall database username."
-        required: true
-        
-    WATERFALL_PASSWORD:
-        default: "sql123"
-        description: "Waterfall database password."
-        required: true
-        
-    WATERFALL_DSN:
-        default: "192.168.59.11/XEPDB1"
-        description: "Waterfall database DSN."
         required: true
 
     CHUNK_SIZE:
