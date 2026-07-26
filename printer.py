@@ -22,12 +22,8 @@ class ColorPrinter:
         no_of_messages = len(messages)
         cyan_open_tag = ColorPrinter._colors["cyan"]
         color_closing_tag = ColorPrinter._colors["closing_tag"]
-        print(
-            f"\n{cyan_open_tag}######################### Conversation History ########################{color_closing_tag}"
-        )
+        print(f"\n{cyan_open_tag}######################### Conversation History ########################{color_closing_tag}")
         for index, message in enumerate(messages):
             color = ColorPrinter._get_current_color(index, no_of_messages)
             print(f"{color}{message}{color_closing_tag}")
-        print(
-            f"{cyan_open_tag}#################################################{color_closing_tag}\n"
-        )
+        print(f"{cyan_open_tag}#################################################{color_closing_tag}\n")

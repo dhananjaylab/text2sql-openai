@@ -1,0 +1,9 @@
+---
+streamlit:
+  # title: "Applied AI team's bot"
+  # tab_title: "LLM bot"
+  logo: "./images/SQL_Assistant.png"
+  # page_icon: "./streamlit_app/images/Microsoft_logo.png"
+  # avatar: "./streamlit_app/images/openai.png"
+  # assistant_intro_message: "Hi there :wave:, I'm an AI assistant powered by Large Language Models. How can I help?" 
+  about: "This is Demo Bot. I will help you to write a SQL query."

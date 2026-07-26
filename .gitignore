@@ -1,8 +1,7 @@
 # Environment variables
 .env
-*.env
 .env.local
-.env.*.local
+.env*.local
 
 # Python
 __pycache__/
@@ -10,6 +9,9 @@ __pycache__/
 *$py.class
 *.so
 .Python
+env/
+venv/
+ENV/
 build/
 develop-eggs/
 dist/
@@ -22,14 +24,16 @@ parts/
 sdist/
 var/
 wheels/
+pip-wheel-metadata/
+share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
-# Virtual Environment
-venv/
-ENV/
-env/
+# Streamlit
+.streamlit/
+.streamlit/secrets.toml
 
 # IDE
 .vscode/
@@ -39,21 +43,23 @@ env/
 *~
 .DS_Store
 
-# Application specific
-sessions/
-index/
-*.log
-*.sqlite
+# Database
 *.db
-.streamlit/
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+*.cache
 
 # Testing
 .pytest_cache/
 .coverage
 htmlcov/
-
-# Docker
-*.docker-compose.override.yml
 
 # OS
 .DS_Store

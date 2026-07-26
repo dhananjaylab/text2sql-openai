@@ -1,271 +1,237 @@
-# Text2SQL - Natural Language to SQL Query Generator
+# Text2SQL: Natural Language to SQL Query Generator
 
-A powerful application that translates natural language questions into executable SQL queries using OpenAI's GPT models and FAISS for context retrieval.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Oracle 23.1.1](https://img.shields.io/badge/Oracle-23.1.1-red.svg)](https://www.oracle.com/)
 
-## Features
+A Streamlit-based web application that converts natural language questions into SQL queries for Oracle databases using OpenAI's GPT-3.5-Turbo. This tool is designed for students, educators, and data professionals to learn and generate SQL queries interactively.
 
-- 🤖 **Natural Language Processing**: Convert plain English questions into SQL queries
-- 💾 **Multiple Database Support**: Works with Oracle databases (HR, BANK, MUSIC)
-- 🚀 **FastAPI Backend**: High-performance REST API
-- 🎨 **Streamlit Frontend**: User-friendly web interface
-- 🔍 **Context Retrieval**: FAISS-based semantic search for schema information
-- 📊 **Session Management**: Save and load conversation history
-- 💰 **Cost Tracking**: Monitor API usage costs
+## 🌟 Features
 
-## Architecture
+- **Natural Language Processing**: Ask questions in plain English
+- **Multi-Database Support**: HR, BANK, MUSIC, WATERFALL databases
+- **Real-time Cost Tracking**: Monitor API usage and costs in real-time
+- **Token Management**: Track token consumption with visual progress indicators
+- **Conversation History**: Download conversations as CSV or SQL files
+- **Schema-Aware Querying**: Automatic schema extraction and validation
+- **CTE Support**: Generates optimized queries using Common Table Expressions
+- **Error Handling**: Graceful error messages and connection validation
+- **Educational Value**: Includes explanations for query generation constraints
 
-- **Backend**: FastAPI (Python) - `scripts/2_app/backend.py`
-- **Frontend**: Streamlit (Python) - `scripts/2_app/frontend.py`
-- **Vector Store**: FAISS for efficient semantic search
-- **LLM**: OpenAI GPT-4o-mini
-- **Database**: Oracle (multiple configurations)
+## 📋 Prerequisites
 
-## Prerequisites
+- Python 3.9 or higher
+- OpenAI API Key (GPT-3.5-Turbo)
+- Oracle Database 23.1.1+
+- Docker (optional, for containerized deployment)
 
-- Python 3.9+
-- Docker (for containerized deployment)
-- OpenAI API key
-- Oracle database credentials
-- pip package manager
-
-## Quick Start
+## 🚀 Quick Start
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/dhananjaylab/text2sql-openai.git
-cd text2sql-openai
+git clone https://github.com/dhananjaylab/text2sql.git
+cd text2sql
 ```
 
-### 2. Set Up Environment Variables
-
-```bash
-cp .env.example .env
-# Edit .env with your actual credentials
-nano .env
-```
-
-Required environment variables:
-- `OPENAI_API_KEY`: Your OpenAI API key
-- `OPENAI_CHAT_MODEL`: Model to use (default: gpt-4o-mini)
-- Database credentials for HR, BANK, MUSIC databases
-
-### 3. Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Application
+### 3. Configure Environment Variables
 
-**Option A: Using the startup script**
+Create a `.env` file in the root directory:
+
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+
+# HR Database
+HR_USER=hr_username
+HR_PASSWORD=hr_password
+HR_DSN=hostname/XEPDB1
+
+# BANK Database
+BANK_USER=bank_username
+BANK_PASSWORD=bank_password
+BANK_DSN=hostname/XEPDB1
+```
+
+### 4. Start Backend Server
 
 ```bash
-bash scripts/2_app/startup_app.sh
+python -m uvicorn backend:app --reload --host 0.0.0.0 --port 8000
 ```
 
-**Option B: Manual startup**
-
-Terminal 1 - Backend:
-```bash
-cd scripts/2_app
-uvicorn backend:app --reload --host 0.0.0.0 --port 8080
-```
-
-Terminal 2 - Frontend:
-```bash
-cd scripts/2_app
-streamlit run frontend.py --server.port 8501 --server.address 0.0.0.0
-```
-
-### 5. Access the Application
-
-- **Frontend**: http://localhost:8501
-- **Backend API**: http://localhost:8080
-- **API Docs**: http://localhost:8080/docs
-
-## Docker Deployment
-
-### Build the Image
+### 5. Start Streamlit Frontend (in another terminal)
 
 ```bash
-docker build -t text2sql-openai:latest .
+streamlit run streamlit_app.py
 ```
 
-### Run the Container
+Visit `http://localhost:8501` in your browser.
 
-```bash
-docker run -d \
-  -p 8080:8080 \
-  -p 8501:8501 \
-  -e OPENAI_API_KEY="your_key" \
-  -e HR_USER="your_hr_user" \
-  -e HR_PASSWORD="your_hr_password" \
-  -e HR_DSN="your_hr_dsn" \
-  --name text2sql \
-  text2sql-openai:latest
-```
+## 📚 Usage Guide
 
-## Kubernetes Deployment
+1. **Select Database**: Choose from available databases in the sidebar
+2. **Connect**: Click "Connect" to establish connection and load schema
+3. **Ask Question**: Type your question in the chat input
+4. **View Results**: See generated SQL queries and execution details
+5. **Download**: Export conversations or SQL queries for later use
 
-Refer to the manifests in `k8s/` directory:
-
-```bash
-kubectl apply -f k8s/deployment.yaml
-kubectl apply -f k8s/service.yaml
-```
-
-## Project Structure
+### Example Queries
 
 ```
-.
-├── scripts/2_app/           # Main application code
-│   ├── backend.py          # FastAPI backend
-│   ├── frontend.py         # Streamlit frontend
-│   ├── database_util.py    # Database utilities
-│   ├── find_context.py     # Context retrieval
-│   ├── rewrite_question.py # Question rewriting
-│   └── utils/              # Helper modules
-├── k8s/                    # Kubernetes manifests
-├── Dockerfile              # Container configuration
-├── requirements.txt        # Python dependencies
-└── .env.example            # Environment template
+"Show me employees with salary greater than average"
+"List all customers from New York"
+"Find the top 5 departments by employee count"
+"Get transactions from the last 30 days"
 ```
 
-## Configuration
+## 🏗️ Architecture
 
-### Database Configuration
+```
+text2sql/
+├── backend.py              # FastAPI server with LLM integration
+├── streamlit_app.py        # Streamlit web interface
+├── database_util.py        # Oracle database connection handler
+├── prompt_setup.py         # System prompts and examples
+├── function_description.py # OpenAI function definitions
+├── utils.py                # Helper functions
+├── printer.py              # Colored console output
+├── config.yml              # Configuration file
+└── requirements.txt        # Python dependencies
+```
 
-Edit `scripts/2_app/config.yml` to customize Streamlit settings:
+## 📁 File Descriptions
+
+| File | Purpose |
+|------|---------|
+| `streamlit_app.py` | Main web UI with chat interface and controls |
+| `backend.py` | FastAPI server handling LLM calls and database operations |
+| `database_util.py` | Oracle database connection and schema extraction |
+| `utils.py` | UI helpers (chat display, cost calculation, file downloads) |
+| `prompt_setup.py` | System prompts and LLM behavior definitions |
+| `function_description.py` | OpenAI function calling specifications |
+| `printer.py` | Colored console output for debugging |
+| `config.yml` | Streamlit and application configuration |
+
+## 🔧 Configuration
+
+Edit `config.yml` to customize:
 
 ```yaml
 streamlit:
-  logo: "./images/Logo.png"
+  logo: "./images/SQL_Assistant.png"
   about: "This is Demo Bot. I will help you to write a SQL query."
 ```
 
-### Prompt Customization
+## 💰 Cost Tracking
 
-Modify `scripts/2_app/prompt_setup.py` to adjust the system prompt for SQL generation.
+The application tracks:
+- **Prompt tokens**: Charged at $0.001 per 1K tokens
+- **Completion tokens**: Charged at $0.002 per 1K tokens
+- **Session total**: Accumulated cost display
 
-## API Endpoints
+Token limit is set to 12,000 per session by default (configurable in code).
 
-### Select Database
-```
-POST /select_database
-Body: {"db_name": "HR"}
-```
+## 🔐 Security Considerations
 
-### Generate SQL Query
-```
-POST /process_and_generate_sql
-Body: {
-  "query": "Show all employees",
-  "unique_id": "session_id",
-  "conversation_history": {...}
-}
-```
+- SQL injection prevention via parameterized queries
+- Schema-based validation of field names
+- Secure credential storage via `.env` file
+- API key encryption best practices recommended
 
-### Execute Query
-```
-POST /execute_query
-Body: {
-  "query": "SELECT * FROM EMPLOYEES",
-  "db_config": {"db_name": "HR"}
-}
-```
+## 📊 Database Support
 
-## Cost Monitoring
+### HR Database
+Tables for employee management, departments, and organizational structure.
 
-The application tracks OpenAI API usage. Current pricing (from `utils_fun.py`):
-- Prompt tokens: $0.0010 per 1K tokens
-- Completion tokens: $0.0020 per 1K tokens
+### BANK Database
+Transaction, account, and customer management tables.
 
-## Troubleshooting
+## 🤝 Contributing
 
-### Database Connection Issues
-- Verify database credentials in `.env`
-- Check network connectivity to Oracle database
-- Ensure DSN format is correct
-
-### API Key Issues
-- Confirm `OPENAI_API_KEY` is set correctly
-- Check API key validity on OpenAI dashboard
-- Verify sufficient API quota
-
-### Port Already in Use
-```bash
-# Kill process on port 8080
-lsof -ti:8080 | xargs kill -9
-
-# Kill process on port 8501
-lsof -ti:8501 | xargs kill -9
-```
-
-## Development
-
-### Running Tests
-
-```bash
-# Add test files to tests/ directory
-pytest tests/
-```
-
-### Code Style
-
-Follow PEP 8 guidelines. Use `black` for formatting:
-
-```bash
-black scripts/2_app/
-```
-
-## Contributing
+Contributions are welcome! Please:
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## Security Considerations
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
-⚠️ **Important**: Never commit `.env` files or API keys to the repository.
+## 📝 Citation
 
-- Use environment variables for all sensitive data
-- Implement rate limiting for API endpoints
-- Validate all user inputs
-- Use HTTPS in production
-- Implement proper authentication/authorization
+If you use this project in academic work, please cite:
 
-## Performance Optimization
+```bibtex
+@software{text2sql2024,
+  title={Text2SQL: Natural Language to SQL Query Generator},
+  author={Dhananjay Lab},
+  year={2024},
+  url={https://github.com/dhananjaylab/text2sql}
+}
+```
 
-- FAISS vector store for efficient semantic search
-- Connection pooling for database queries
-- Streamlit session state caching
-- FastAPI async operations
+## 📄 License
 
-## Known Limitations
+This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
-- Maximum token limit of 16,000 for conversation history
-- Single database connection per session
-- OpenAI API rate limits apply
+## 🐛 Known Limitations
 
-## License
+- Works specifically with Oracle Database 23.1.1+
+- Requires active internet for OpenAI API calls
+- SQL generation limited by schema information provided
+- Complex multi-schema queries may require manual refinement
 
-This project is licensed under the MIT License - see LICENSE file for details.
+## 🚀 Future Enhancements
 
-## Support
+- [ ] Support for multiple database types (PostgreSQL, MySQL, SQL Server)
+- [ ] Query execution and result display
+- [ ] Query optimization suggestions
+- [ ] Export to Jupyter notebooks
+- [ ] Docker containerization
+- [ ] Unit test suite
+- [ ] Authentication and user management
 
-For issues, questions, or suggestions, please open a GitHub issue or contact the maintainers.
+## ❓ FAQ
 
-## Changelog
+**Q: Why is my query not being generated?**
+A: Ensure all field names exist in the database schema and the question is clear and specific.
 
-### Version 1.0.0
-- Initial release
-- Support for multiple Oracle databases
-- Context-aware SQL generation
-- Session management
+**Q: How can I reduce API costs?**
+A: Use shorter conversations, clear questions, and consider token limits.
+
+**Q: Can I use this with other databases?**
+A: Currently optimized for Oracle 23.1.1. Other databases require code modifications.
+
+## 📞 Support
+
+For issues, questions, or suggestions:
+- Open an issue on GitHub
+- Email: [your-email@university.edu]
+- Documentation: [Wiki Link]
+
+## 👨‍🎓 Educational Use
+
+This project is designed for educational purposes. It helps students:
+- Learn SQL query structure
+- Understand database schema relationships
+- Practice natural language processing
+- Explore LLM-assisted development
+
+## 📖 References
+
+- [OpenAI API Documentation](https://platform.openai.com/docs)
+- [Oracle Database Documentation](https://docs.oracle.com)
+- [Streamlit Documentation](https://docs.streamlit.io)
+- [FastAPI Documentation](https://fastapi.tiangolo.com)
 
 ---
 
-Made with ❤️ by [dhananjaylab](https://github.com/dhananjaylab)
+**Developed by**: Dhananjay Lab  
+**Last Updated**: 2024  
+**Status**: Active Development
